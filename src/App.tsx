@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Download, Printer, Search, Settings, Utensils } from 'lucide-react'
+import { Download, Printer, Search, Settings } from 'lucide-react'
 import type { FiltroStatus } from './types'
 import { useAlmoco } from './hooks/useAlmoco'
 import { dataPorExtenso } from './lib/datas'
@@ -79,21 +79,17 @@ export default function App() {
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-              <div
+              <img
+                src="/logo-ceti.jpg"
+                alt="Brasão CETI Fausto Lustosa"
                 style={{
                   width: 40,
                   height: 40,
+                  objectFit: 'contain',
                   borderRadius: 'var(--radius-sm)',
-                  background: 'var(--green-50)',
-                  border: '1px solid var(--green-200)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
                   flexShrink: 0,
                 }}
-              >
-                <Utensils size={20} color="var(--green-600)" aria-hidden="true" />
-              </div>
+              />
               <div>
                 <div
                   style={{

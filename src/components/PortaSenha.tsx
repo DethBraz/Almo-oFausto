@@ -1,5 +1,4 @@
 import { useState, type FormEvent, type ReactNode } from 'react'
-import { Lock } from 'lucide-react'
 import { ler, gravar } from '../lib/storage'
 
 const CHAVE = 'almoco:acesso'
@@ -56,20 +55,17 @@ export function PortaSenha({ children }: { children: ReactNode }) {
           textAlign: 'center',
         }}
       >
-        <div
+        <img
+          src="/logo-ceti.jpg"
+          alt="Brasão CETI Fausto Lustosa"
           style={{
-            width: 44,
-            height: 44,
-            borderRadius: '50%',
-            background: 'var(--green-50)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
+            width: 72,
+            height: 72,
+            objectFit: 'contain',
+            display: 'block',
             margin: '0 auto 14px',
           }}
-        >
-          <Lock size={20} color="var(--green-600)" />
-        </div>
+        />
         <h1 style={{ fontSize: 17, margin: '0 0 4px' }}>Reserva de Almoço</h1>
         <p style={{ fontSize: 13, color: 'var(--gray-500)', margin: '0 0 18px' }}>
           CETI Fausto Lustosa

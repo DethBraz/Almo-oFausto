@@ -21,9 +21,16 @@ export function PrintView({ turmas, confirmados, dia }: Props) {
 
   return (
     <div className="print-view">
-      <h1 style={{ fontSize: 18, margin: '0 0 4px' }}>
-        Reserva de Almoço — CETI Fausto Lustosa
-      </h1>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 6 }}>
+        <img
+          src="/logo-ceti.jpg"
+          alt=""
+          style={{ width: 46, height: 46, objectFit: 'contain' }}
+        />
+        <h1 style={{ fontSize: 18, margin: 0 }}>
+          Reserva de Almoço — CETI Fausto Lustosa
+        </h1>
+      </div>
       <div style={{ fontSize: 12, marginBottom: 4 }}>{dataPorExtenso(dia)}</div>
       <div style={{ fontSize: 12, marginBottom: 16, fontWeight: 700 }}>
         Total de refeições: {total}
