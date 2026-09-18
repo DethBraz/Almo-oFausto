@@ -4,6 +4,20 @@ import { ler, gravar } from '../lib/storage'
 const CHAVE = 'almoco:acesso'
 
 /**
+ * Senha usada quando VITE_SENHA_ACESSO nao esta definida no build.
+ *
+ * Isto nao e' um segredo guardado no codigo: como a conferencia acontece no
+ * navegador, a senha vai dentro do pacote JavaScript de qualquer maneira e e'
+ * legivel por quem abrir o DevTools. Mante-la aqui existe por outro motivo —
+ * garantir que a porta nunca desapareca porque uma variavel de ambiente
+ * faltou. A versao anterior, nesse caso, liberava o app inteiro em silencio.
+ *
+ * Para trocar a senha sem mexer no codigo, defina VITE_SENHA_ACESSO no
+ * Vercel: ela tem precedencia sobre este valor.
+ */
+const SENHA_PADRAO = '1949fausto'
+
+/**
  * Tela de senha do app.
  *
  * ATENCAO: isto e' uma barreira de conveniencia, nao seguranca. A senha viaja
@@ -12,10 +26,8 @@ const CHAVE = 'almoco:acesso'
  * Protecao real exigiria autenticacao no servidor.
  */
 export function PortaSenha({ children }: { children: ReactNode }) {
-  const esperada = import.meta.env.VITE_SENHA_ACESSO ?? ''
-  const [liberado, setLiberado] = useState(
-    () => !esperada || ler<boolean>(CHAVE, false),
-  )
+  const esperada = import.meta.env.VITE_SENHA_ACESSO?.trim() || SENHA_PADRAO
+  const [liberado, setLiberado] = useState(() => ler<boolean>(CHAVE, false))
   const [valor, setValor] = useState('')
   const [erro, setErro] = useState(false)
 
