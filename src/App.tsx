@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react'
-import { Download, Printer, Search, Settings } from 'lucide-react'
+import { Download, Moon, Printer, Search, Settings, Sun } from 'lucide-react'
 import type { FiltroStatus } from './types'
 import { useAlmoco } from './hooks/useAlmoco'
+import { useTema } from './hooks/useTema'
 import { dataPorExtenso } from './lib/datas'
 import { normalizar } from './lib/texto'
 import { TurmaSection } from './components/TurmaSection'
@@ -10,6 +11,7 @@ import { GerenciarTurmas } from './components/GerenciarTurmas'
 
 export default function App() {
   const app = useAlmoco()
+  const tema = useTema()
   const { turmas, confirmadosHoje, dia } = app
 
   const [busca, setBusca] = useState('')
@@ -63,7 +65,7 @@ export default function App() {
         <header
           className="glass cabecalho"
           style={{
-            borderBottom: '1px solid var(--gray-200)',
+            borderBottom: '1px solid var(--borda)',
             position: 'sticky',
             top: 0,
             zIndex: 100,
@@ -74,6 +76,7 @@ export default function App() {
               <img
                 src="/logo-ceti.jpg"
                 alt="Brasão CETI Fausto Lustosa"
+                className="marca-logo"
                 style={{
                   width: 38,
                   height: 38,
@@ -89,6 +92,21 @@ export default function App() {
             </div>
 
             <div className="cabecalho__acoes">
+              <button
+                className="botao"
+                onClick={tema.alternar}
+                aria-label={
+                  tema.escuro ? 'Mudar para tema claro' : 'Mudar para tema escuro'
+                }
+                title={tema.escuro ? 'Tema claro' : 'Tema escuro'}
+                style={botaoCabecalho}
+              >
+                {tema.escuro ? (
+                  <Sun size={16} aria-hidden="true" />
+                ) : (
+                  <Moon size={16} aria-hidden="true" />
+                )}
+              </button>
               <button
                 className="botao"
                 onClick={() => setGerenciando(true)}
@@ -159,7 +177,7 @@ export default function App() {
                   left: 12,
                   top: '50%',
                   transform: 'translateY(-50%)',
-                  color: 'var(--gray-400)',
+                  color: 'var(--texto-tenue)',
                   pointerEvents: 'none',
                   display: 'flex',
                 }}
@@ -174,11 +192,11 @@ export default function App() {
                 style={{
                   width: '100%',
                   padding: '10px 14px 10px 40px',
-                  border: '1px solid var(--gray-200)',
+                  border: '1px solid var(--borda)',
                   borderRadius: 'var(--radius)',
                   fontSize: 14,
-                  background: 'var(--white)',
-                  color: 'var(--gray-900)',
+                  background: 'var(--superficie)',
+                  color: 'var(--texto)',
                   boxShadow: 'var(--shadow-sm)',
                   outline: 'none',
                   transition: 'var(--transition)',
@@ -224,12 +242,42 @@ export default function App() {
               />
             ))}
             {turmas.length === 0 && (
-              <p style={{ color: 'var(--gray-500)', fontSize: 14 }}>
+              <p style={{ color: 'var(--texto-suave)', fontSize: 14 }}>
                 Nenhuma turma cadastrada. Use “Gerenciar” para criar a primeira.
               </p>
             )}
           </div>
         </main>
+
+        <footer
+          style={{
+            borderTop: '1px solid var(--borda)',
+            padding: '1.25rem 0 2rem',
+            marginTop: '1rem',
+          }}
+        >
+          <div
+            className="max-w-app"
+            style={{
+              fontSize: 12,
+              color: 'var(--texto-suave)',
+              display: 'flex',
+              gap: 6,
+              flexWrap: 'wrap',
+              justifyContent: 'center',
+              textAlign: 'center',
+            }}
+          >
+            <span>Reserva de Almoço · CETI Fausto Lustosa</span>
+            <span aria-hidden="true">·</span>
+            <span>
+              Desenvolvido por{' '}
+              <strong style={{ color: 'var(--texto-medio)', fontWeight: 600 }}>
+                Deusdeth Braz
+              </strong>
+            </span>
+          </div>
+        </footer>
       </div>
 
       <PrintView turmas={turmas} confirmados={confirmadosHoje} dia={dia} />
@@ -263,7 +311,7 @@ function Cartao({
   return (
     <div
       className="resumo__cartao animate-fade-in"
-      style={destaque ? { borderColor: 'var(--green-200)' } : undefined}
+      style={destaque ? { borderColor: 'var(--verde-borda)' } : undefined}
     >
       {destaque && (
         <div
@@ -273,14 +321,14 @@ function Cartao({
             left: 0,
             bottom: 0,
             width: 4,
-            background: 'var(--green-400)',
+            background: 'var(--verde)',
           }}
         />
       )}
       <div className="resumo__rotulo">{rotulo}</div>
       <div
         className="resumo__valor"
-        style={destaque ? { color: 'var(--green-600)' } : undefined}
+        style={destaque ? { color: 'var(--verde-texto)' } : undefined}
       >
         {valor}
       </div>
@@ -293,22 +341,22 @@ const botaoCabecalho: React.CSSProperties = {
   alignItems: 'center',
   gap: 6,
   padding: '7px 14px',
-  background: 'var(--white)',
-  color: 'var(--gray-700)',
+  background: 'var(--superficie)',
+  color: 'var(--texto-forte)',
   borderRadius: 'var(--radius-sm)',
   fontSize: 13,
   fontWeight: 500,
   transition: 'var(--transition)',
-  border: '1px solid var(--gray-200)',
+  border: '1px solid var(--borda)',
 }
 
 const seletor: React.CSSProperties = {
   padding: '10px 14px',
-  border: '1px solid var(--gray-200)',
+  border: '1px solid var(--borda)',
   borderRadius: 'var(--radius)',
   fontSize: 14,
-  background: 'var(--white)',
-  color: 'var(--gray-900)',
+  background: 'var(--superficie)',
+  color: 'var(--texto)',
   boxShadow: 'var(--shadow-sm)',
   cursor: 'pointer',
   outline: 'none',

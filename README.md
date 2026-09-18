@@ -37,7 +37,11 @@ npm run preview
 
 - Tela "Gerenciar": incluir, renomear e remover alunos e turmas pela interface,
   sem alterar código nem refazer o deploy
-- Exportar e importar backup em JSON
+- Turmas recolhidas por padrão, com a contagem de alunos ao lado; com 191
+  alunos, abrir tudo de uma vez torna a tela inutilizável
+- Busca que percorre todas as turmas e abre sozinha as que têm resultado
+- O nome parece texto até receber foco, em vez de um paredão de caixas
+- Exportar e importar backup em JSON, com confirmação antes de substituir
 - Remover um aluno também o retira das reservas já gravadas, para não inflar a
   contagem de dias passados
 
@@ -51,6 +55,9 @@ npm run preview
 - Barra de progresso com a proporção de confirmados do dia
 - Nomes longos ocupam duas linhas em vez de serem cortados — numa chamada,
   dois nomes parecidos precisam ser distinguíveis
+- Tema claro e escuro: segue o sistema por padrão e continua acompanhando se a
+  preferência mudar; o botão no cabeçalho fixa a escolha neste navegador
+- A folha impressa sai sempre no tema claro, mesmo com o escuro ativo
 
 **Saída**
 
@@ -65,6 +72,7 @@ npm run preview
 | `almoco:turmas` | Turmas e alunos |
 | `almoco:reservas` | Confirmações por data (`{ "2026-09-18": ["des1a-001", …] }`) |
 | `almoco:acesso` | Marca que a senha já foi informada neste navegador |
+| `almoco:tema` | Tema escolhido (ausente = acompanha o sistema) |
 
 Turmas e reservas são gravadas separadamente de propósito: editar a lista de
 alunos não apaga o histórico de confirmações.
@@ -82,14 +90,21 @@ navegador, o próximo passo é um backend — veja "Próximos passos".
 
 ## Senha de acesso
 
-Definida na constante `SENHA`, em `src/components/PortaSenha.tsx`. Para trocar,
-altere a linha e faça o push — o deploy sai automático.
+O app guarda apenas o **hash SHA-256** do valor esperado, na constante
+`SENHA_HASH` em `src/components/PortaSenha.tsx`, e compara com o hash do que
+foi digitado. O texto em si não existe nem no repositório nem no pacote
+publicado.
 
-Ela fica no código de propósito. Como a conferência acontece no navegador, seu
-valor vai dentro do pacote JavaScript publicado de qualquer forma e é legível
-por quem abrir o DevTools; mantê-la numa variável de ambiente não escondia nada
-e só acrescentava uma peça de configuração para desalinhar entre o painel do
-Vercel e o build.
+Para trocar, gere o hash do novo valor, substitua a constante e faça o push —
+o deploy sai automático:
+
+```bash
+node -e "crypto.subtle.digest('SHA-256', new TextEncoder().encode('NOVA')).then(b => console.log(Buffer.from(b).toString('hex')))"
+```
+
+Não há variável de ambiente envolvida: ela não escondia nada, porque o valor
+era gravado no JavaScript durante o build, e em troca era uma peça de
+configuração capaz de divergir entre o painel do Vercel e o código.
 
 > Consequência prática: ela **não protege os dados**, apenas evita que a página
 > seja usada por engano. Proteção real depende de autenticação no servidor —
@@ -102,6 +117,14 @@ Projeto Vite padrão, detectado automaticamente pelo Vercel:
 - Build: `npm run build`
 - Diretório de saída: `dist`
 
+## Tokens de cor
+
+Os nomes em `src/index.css` dizem a **função**, não a cor: `--superficie` é
+fundo de cartão, `--texto` é cor de leitura, `--borda` é traço. Isso existe por
+causa do tema escuro — um token chamado `--white` estaria pintando de preto.
+Cada tema redefine os mesmos nomes, e os componentes não precisam saber qual
+está ativo.
+
 ## Próximos passos possíveis
 
 - Backend (Supabase, Vercel Postgres) para compartilhar os dados entre
@@ -109,3 +132,7 @@ Projeto Vite padrão, detectado automaticamente pelo Vercel:
 - Login por usuário, substituindo a senha única
 - Relatório mensal com média de refeições por dia e por turma
 - Importação de turma a partir de planilha CSV
+
+---
+
+Desenvolvido por **Deusdeth Braz** para o CETI Fausto Lustosa.

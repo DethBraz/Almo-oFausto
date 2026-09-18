@@ -24,11 +24,11 @@ export function TurmaSection({
     <div className="animate-fade-in" style={{ marginBottom: '2.5rem' }}>
       <div className="turma__cabecalho">
         <div>
-          <div style={{ fontSize: 16, fontWeight: 600, color: 'var(--gray-900)' }}>
+          <div style={{ fontSize: 16, fontWeight: 600, color: 'var(--texto)' }}>
             {turma.nome}
           </div>
-          <div style={{ fontSize: 13, color: 'var(--gray-500)', marginTop: 4 }}>
-            <span style={{ color: 'var(--green-600)', fontWeight: 600 }}>
+          <div style={{ fontSize: 13, color: 'var(--texto-suave)', marginTop: 4 }}>
+            <span style={{ color: 'var(--verde-texto)', fontWeight: 600 }}>
               {totalConfirmados}
             </span>{' '}
             de {turma.alunos.length} confirmados
@@ -45,10 +45,10 @@ export function TurmaSection({
               gap: 6,
               fontSize: 13,
               padding: '6px 14px',
-              border: '1px solid var(--green-300)',
+              border: '1px solid var(--verde-borda-media)',
               borderRadius: 'var(--radius)',
-              background: 'var(--green-50)',
-              color: 'var(--green-700)',
+              background: 'var(--verde-fundo)',
+              color: 'var(--verde-texto-forte)',
               fontWeight: 500,
               transition: 'var(--transition)',
             }}
@@ -64,10 +64,10 @@ export function TurmaSection({
               gap: 6,
               fontSize: 13,
               padding: '6px 14px',
-              border: '1px solid var(--gray-200)',
+              border: '1px solid var(--borda)',
               borderRadius: 'var(--radius)',
-              background: 'var(--white)',
-              color: 'var(--gray-600)',
+              background: 'var(--superficie)',
+              color: 'var(--texto-medio)',
               fontWeight: 500,
               transition: 'var(--transition)',
             }}
@@ -78,7 +78,7 @@ export function TurmaSection({
       </div>
 
       {alunosVisiveis.length === 0 ? (
-        <div style={{ fontSize: 13, color: 'var(--gray-500)', padding: '8px 0' }}>
+        <div style={{ fontSize: 13, color: 'var(--texto-suave)', padding: '8px 0' }}>
           Nenhum aluno desta turma corresponde aos filtros.
         </div>
       ) : (
@@ -95,7 +95,7 @@ export function TurmaSection({
       )}
 
       <div
-        style={{ height: 1, background: 'var(--gray-200)', margin: '1.5rem 0' }}
+        style={{ height: 1, background: 'var(--borda)', margin: '1.5rem 0' }}
       />
     </div>
   )

@@ -74,8 +74,8 @@ export function PortaSenha({ children }: { children: ReactNode }) {
         onSubmit={enviar}
         className="animate-fade-in"
         style={{
-          background: 'var(--white)',
-          border: '1px solid var(--gray-200)',
+          background: 'var(--superficie)',
+          border: '1px solid var(--borda)',
           borderRadius: 'var(--radius)',
           boxShadow: 'var(--shadow)',
           padding: '2rem',
@@ -87,6 +87,7 @@ export function PortaSenha({ children }: { children: ReactNode }) {
         <img
           src="/logo-ceti.jpg"
           alt="Brasão CETI Fausto Lustosa"
+          className="marca-logo"
           style={{
             width: 72,
             height: 72,
@@ -96,7 +97,7 @@ export function PortaSenha({ children }: { children: ReactNode }) {
           }}
         />
         <h1 style={{ fontSize: 17, margin: '0 0 4px' }}>Reserva de Almoço</h1>
-        <p style={{ fontSize: 13, color: 'var(--gray-500)', margin: '0 0 18px' }}>
+        <p style={{ fontSize: 13, color: 'var(--texto-suave)', margin: '0 0 18px' }}>
           CETI Fausto Lustosa
         </p>
         <input
@@ -113,7 +114,7 @@ export function PortaSenha({ children }: { children: ReactNode }) {
           style={{
             width: '100%',
             padding: '10px 14px',
-            border: `1px solid ${erro ? 'var(--red-200)' : 'var(--gray-200)'}`,
+            border: `1px solid ${erro ? 'var(--vermelho-borda)' : 'var(--borda)'}`,
             borderRadius: 'var(--radius)',
             fontSize: 14,
             outline: 'none',
@@ -123,7 +124,7 @@ export function PortaSenha({ children }: { children: ReactNode }) {
         {erro && (
           <div
             role="alert"
-            style={{ color: 'var(--red-600)', fontSize: 13, marginBottom: 12 }}
+            style={{ color: 'var(--vermelho-texto)', fontSize: 13, marginBottom: 12 }}
           >
             Senha incorreta.
           </div>
@@ -134,10 +135,10 @@ export function PortaSenha({ children }: { children: ReactNode }) {
           style={{
             width: '100%',
             padding: '10px 14px',
-            border: '1px solid var(--green-600)',
+            border: '1px solid var(--verde-texto)',
             borderRadius: 'var(--radius)',
-            background: 'var(--green-600)',
-            color: 'var(--white)',
+            background: 'var(--verde-texto)',
+            color: 'var(--superficie)',
             fontSize: 14,
             fontWeight: 600,
             opacity: conferindo ? 0.7 : 1,

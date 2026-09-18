@@ -65,6 +65,19 @@ export function PrintView({ turmas, confirmados, dia }: Props) {
           </table>
         </section>
       ))}
+
+      <div
+        style={{
+          marginTop: 18,
+          paddingTop: 8,
+          borderTop: '1px solid #ccc',
+          fontSize: 9,
+          color: '#666',
+          textAlign: 'center',
+        }}
+      >
+        Reserva de Almoço — CETI Fausto Lustosa · Desenvolvido por Deusdeth Braz
+      </div>
     </div>
   )
 }

@@ -33,8 +33,8 @@ export function AlunoCard({ aluno, confirmado, onAlternar }: Props) {
         gap: 12,
         padding: '10px 14px',
         minHeight: 56,
-        background: confirmado ? 'var(--green-50)' : 'var(--white)',
-        border: `1px solid ${confirmado ? 'var(--green-300)' : 'var(--gray-200)'}`,
+        background: confirmado ? 'var(--verde-fundo)' : 'var(--superficie)',
+        border: `1px solid ${confirmado ? 'var(--verde-borda-media)' : 'var(--borda)'}`,
         borderRadius: 'var(--radius)',
         cursor: 'pointer',
         userSelect: 'none',
@@ -51,7 +51,7 @@ export function AlunoCard({ aluno, confirmado, onAlternar }: Props) {
           top: 0,
           bottom: 0,
           width: 4,
-          background: confirmado ? 'var(--green-400)' : 'transparent',
+          background: confirmado ? 'var(--verde)' : 'transparent',
           transition: 'var(--transition)',
         }}
       />
@@ -65,7 +65,7 @@ export function AlunoCard({ aluno, confirmado, onAlternar }: Props) {
         style={{
           fontSize: 14,
           fontWeight: 500,
-          color: 'var(--gray-900)',
+          color: 'var(--texto)',
           flex: '1 1 0%',
           minWidth: 0,
           lineHeight: 1.3,
@@ -82,8 +82,8 @@ export function AlunoCard({ aluno, confirmado, onAlternar }: Props) {
           width: 24,
           height: 24,
           borderRadius: '50%',
-          border: `1.5px solid ${confirmado ? 'var(--green-400)' : 'var(--gray-300)'}`,
-          background: confirmado ? 'var(--green-400)' : 'transparent',
+          border: `1.5px solid ${confirmado ? 'var(--verde)' : 'var(--borda-media)'}`,
+          background: confirmado ? 'var(--verde)' : 'transparent',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -93,7 +93,7 @@ export function AlunoCard({ aluno, confirmado, onAlternar }: Props) {
       >
         <Check
           size={14}
-          color="var(--white)"
+          color="var(--superficie)"
           strokeWidth={3}
           style={{
             opacity: confirmado ? 1 : 0,

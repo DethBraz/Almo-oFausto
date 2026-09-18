@@ -1,39 +1,122 @@
 /*
  * Design system do app.
  *
- * O arquivo CSS original nao foi recuperado junto com a pagina salva, apenas
- * os nomes das variaveis que o markup usava. Os valores abaixo foram
- * escolhidos para reproduzir o visual do app (base cinza neutra + verde de
- * confirmacao) e ficam centralizados aqui para ajuste facil.
+ * Os nomes dos tokens dizem a FUNCAO, nao a cor: `--superficie` e' o fundo de
+ * cartao, `--texto` e' a cor de leitura. Isso existe porque o app tem dois
+ * temas — no escuro, um token chamado `--white` estaria pintando de preto.
+ *
+ * Tema: segue o sistema por padrao. O botao no cabecalho grava a escolha do
+ * usuario em `data-tema` no elemento raiz, e ela vence o sistema.
  */
 :root {
-  --white: #ffffff;
-  --gray-50: #f9fafb;
-  --gray-100: #f3f4f6;
-  --gray-200: #e5e7eb;
-  --gray-300: #d1d5db;
-  --gray-400: #9ca3af;
-  --gray-500: #6b7280;
-  --gray-600: #4b5563;
-  --gray-700: #374151;
-  --gray-900: #111827;
+  --superficie: #ffffff;
+  --fundo: #f9fafb;
+  --superficie-alt: #f3f4f6;
+  --borda: #e5e7eb;
+  --borda-media: #d1d5db;
+  --texto-tenue: #9ca3af;
+  --texto-suave: #6b7280;
+  --texto-medio: #4b5563;
+  --texto-forte: #374151;
+  --texto: #111827;
 
-  --green-50: #f0fdf4;
-  --green-200: #bbf7d0;
-  --green-300: #86efac;
-  --green-400: #4ade80;
-  --green-600: #16a34a;
-  --green-700: #15803d;
+  --verde-fundo: #f0fdf4;
+  --verde-borda: #bbf7d0;
+  --verde-borda-media: #86efac;
+  --verde: #4ade80;
+  --verde-texto: #16a34a;
+  --verde-texto-forte: #15803d;
 
-  --red-50: #fef2f2;
-  --red-200: #fecaca;
-  --red-600: #dc2626;
+  --vermelho-fundo: #fef2f2;
+  --vermelho-borda: #fecaca;
+  --vermelho-texto: #dc2626;
+
+  /* Superficies translucidas: precisam acompanhar o tema. */
+  --vidro: rgba(255, 255, 255, 0.82);
+  --vidro-filtros: rgba(249, 250, 251, 0.92);
+  --sobreposicao: rgba(17, 24, 39, 0.45);
 
   --radius: 10px;
   --radius-sm: 6px;
   --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.04);
   --shadow: 0 1px 3px rgba(16, 24, 40, 0.08), 0 1px 2px rgba(16, 24, 40, 0.04);
   --transition: 0.15s ease;
+}
+
+/*
+ * Paleta escura.
+ *
+ * Nao e' a clara invertida: os cinzas ganham um leve tom azulado para nao
+ * parecerem sujos, e o verde fica mais claro e menos saturado, porque o verde
+ * escuro do tema claro (#16a34a) some contra fundo preto.
+ */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema='claro']) {
+    --superficie: #171a20;
+    --fundo: #0f1115;
+    --superficie-alt: #1e222a;
+    --borda: #2a2f39;
+    --borda-media: #3a4150;
+    --texto-tenue: #6b7280;
+    --texto-suave: #8b939f;
+    --texto-medio: #aab1bd;
+    --texto-forte: #d2d6dd;
+    --texto: #e8eaed;
+
+    --verde-fundo: #10281f;
+    --verde-borda: #1d4d3a;
+    --verde-borda-media: #2a6b50;
+    --verde: #34d399;
+    --verde-texto: #4ade80;
+    --verde-texto-forte: #86efac;
+
+    --vermelho-fundo: #2a1416;
+    --vermelho-borda: #5c2327;
+    --vermelho-texto: #f87171;
+
+    --vidro: rgba(23, 26, 32, 0.82);
+    --vidro-filtros: rgba(15, 17, 21, 0.92);
+    --sobreposicao: rgba(0, 0, 0, 0.6);
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.5), 0 1px 2px rgba(0, 0, 0, 0.4);
+
+    color-scheme: dark;
+  }
+}
+
+/* Escolha explicita do usuario: vence a preferencia do sistema. */
+:root[data-tema='escuro'] {
+  --superficie: #171a20;
+  --fundo: #0f1115;
+  --superficie-alt: #1e222a;
+  --borda: #2a2f39;
+  --borda-media: #3a4150;
+  --texto-tenue: #6b7280;
+  --texto-suave: #8b939f;
+  --texto-medio: #aab1bd;
+  --texto-forte: #d2d6dd;
+  --texto: #e8eaed;
+
+  --verde-fundo: #10281f;
+  --verde-borda: #1d4d3a;
+  --verde-borda-media: #2a6b50;
+  --verde: #34d399;
+  --verde-texto: #4ade80;
+  --verde-texto-forte: #86efac;
+
+  --vermelho-fundo: #2a1416;
+  --vermelho-borda: #5c2327;
+  --vermelho-texto: #f87171;
+
+  --vidro: rgba(23, 26, 32, 0.82);
+  --vidro-filtros: rgba(15, 17, 21, 0.92);
+  --sobreposicao: rgba(0, 0, 0, 0.6);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.5), 0 1px 2px rgba(0, 0, 0, 0.4);
+
+  color-scheme: dark;
 }
 
 * {
@@ -47,8 +130,8 @@ body {
 }
 
 body {
-  background: var(--gray-50);
-  color: var(--gray-900);
+  background: var(--fundo);
+  color: var(--texto);
   font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
     Roboto, 'Helvetica Neue', Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -66,8 +149,8 @@ select {
 
 input:focus,
 select:focus {
-  border-color: var(--green-400) !important;
-  box-shadow: 0 0 0 3px var(--green-50) !important;
+  border-color: var(--verde) !important;
+  box-shadow: 0 0 0 3px var(--verde-fundo) !important;
 }
 
 /* Faixa central com a largura maxima do conteudo. */
@@ -79,7 +162,7 @@ select:focus {
 }
 
 .glass {
-  background: rgba(255, 255, 255, 0.8);
+  background: var(--vidro);
   backdrop-filter: blur(12px);
 }
 
@@ -125,8 +208,29 @@ select:focus {
 }
 
 @media print {
+  /*
+   * A folha sai sempre no tema claro. Sem isto, imprimir com o tema escuro
+   * ativo geraria texto claro sobre papel branco — ilegivel, e o erro so'
+   * apareceria depois de gasto o papel.
+   */
+  :root {
+    --superficie: #ffffff;
+    --fundo: #ffffff;
+    --superficie-alt: #f3f4f6;
+    --borda: #e5e7eb;
+    --borda-media: #d1d5db;
+    --texto-tenue: #9ca3af;
+    --texto-suave: #6b7280;
+    --texto-medio: #4b5563;
+    --texto-forte: #374151;
+    --texto: #111827;
+    --verde-texto: #16a34a;
+    color-scheme: light;
+  }
+
   body {
-    background: var(--white);
+    background: #ffffff;
+    color: #111827;
   }
   .screen-only {
     display: none !important;
@@ -169,7 +273,7 @@ select:focus {
 .cabecalho__titulo {
   font-size: 15px;
   font-weight: 600;
-  color: var(--gray-900);
+  color: var(--texto);
   line-height: 1.2;
   white-space: nowrap;
   overflow: hidden;
@@ -178,7 +282,7 @@ select:focus {
 
 .cabecalho__subtitulo {
   font-size: 12px;
-  color: var(--gray-500);
+  color: var(--texto-suave);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -281,9 +385,9 @@ select:focus {
 }
 
 .resumo__cartao {
-  background: var(--white);
+  background: var(--superficie);
   border-radius: var(--radius);
-  border: 1px solid var(--gray-200);
+  border: 1px solid var(--borda);
   box-shadow: var(--shadow);
   padding: 1rem 1.25rem;
   position: relative;
@@ -292,7 +396,7 @@ select:focus {
 
 .resumo__rotulo {
   font-size: 11px;
-  color: var(--gray-500);
+  color: var(--texto-suave);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -303,7 +407,7 @@ select:focus {
 .resumo__valor {
   font-size: 32px;
   font-weight: 700;
-  color: var(--gray-900);
+  color: var(--texto);
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
@@ -339,18 +443,29 @@ select:focus {
   }
 }
 
+/*
+ * O brasao e' um JPEG com fundo claro. Sem tratamento, no tema escuro ele
+ * aparece como um retangulo branco solto. Uma chapa branca arredondada torna
+ * isso intencional e mantem o brasao legivel nos dois temas.
+ */
+.marca-logo {
+  background: #ffffff;
+  border-radius: var(--radius-sm);
+  padding: 2px;
+}
+
 /* Barra de progresso ---------------------------------------------------- */
 .progresso {
   height: 6px;
   border-radius: 999px;
-  background: var(--gray-200);
+  background: var(--borda);
   overflow: hidden;
   margin-top: 12px;
 }
 
 .progresso__preenchimento {
   height: 100%;
-  background: var(--green-400);
+  background: var(--verde);
   border-radius: 999px;
   transition: width 0.3s ease;
 }
@@ -365,9 +480,9 @@ select:focus {
   position: sticky;
   top: 0;
   z-index: 90;
-  background: rgba(249, 250, 251, 0.92);
+  background: var(--vidro-filtros);
   backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--gray-200);
+  border-bottom: 1px solid var(--borda);
 }
 
 /* A partir do tablet a barra encosta embaixo do cabecalho, que continua fixo. */
@@ -381,11 +496,11 @@ select:focus {
   flex: 0 1 150px;
   min-width: 0;
   padding: 10px 12px;
-  border: 1px solid var(--gray-200);
+  border: 1px solid var(--borda);
   border-radius: var(--radius);
   font-size: 14px;
-  background: var(--white);
-  color: var(--gray-900);
+  background: var(--superficie);
+  color: var(--texto);
   box-shadow: var(--shadow-sm);
   outline: none;
 }
@@ -484,4 +599,193 @@ html,
 body {
   overflow-x: clip;
   max-width: 100%;
+}
+
+/* ---- Tela de gerenciar ------------------------------------------------ */
+/*
+ * A versao anterior listava os 191 alunos em campos de texto abertos de uma
+ * vez: rolagem interminavel e nenhuma forma de achar alguem. Agora cada turma
+ * e' uma secao recolhivel e existe busca no topo.
+ */
+.gerenciar__fundo {
+  position: fixed;
+  inset: 0;
+  background: var(--sobreposicao);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 2rem 1rem;
+  z-index: 200;
+  overflow-y: auto;
+}
+
+.gerenciar__painel {
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--radius);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.28);
+  width: 100%;
+  max-width: 680px;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 4rem);
+}
+
+/* No telefone a tela ocupa tudo: nao ha espaco para moldura. */
+@media (max-width: 639px) {
+  .gerenciar__fundo {
+    padding: 0;
+  }
+  .gerenciar__painel {
+    max-width: none;
+    max-height: none;
+    min-height: 100vh;
+    border-radius: 0;
+    border: none;
+  }
+}
+
+.gerenciar__topo {
+  padding: 1.25rem 1.25rem 0.75rem;
+  border-bottom: 1px solid var(--borda);
+  position: sticky;
+  top: 0;
+  background: var(--superficie);
+  border-radius: var(--radius) var(--radius) 0 0;
+  z-index: 2;
+}
+
+.gerenciar__corpo {
+  padding: 1rem 1.25rem 1.5rem;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.gerenciar__turma {
+  border: 1px solid var(--borda);
+  border-radius: var(--radius);
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+.gerenciar__turma-topo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--superficie-alt);
+}
+
+.gerenciar__expandir {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: none;
+  padding: 4px;
+  text-align: left;
+  color: var(--texto);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.gerenciar__contagem {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--texto-suave);
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  padding: 2px 9px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.gerenciar__alunos {
+  padding: 8px;
+  display: grid;
+  gap: 2px;
+}
+
+.gerenciar__linha {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/*
+ * O nome parece texto ate' receber foco. Com 191 linhas, campos com moldura
+ * viravam um paredao de caixas; assim a leitura fica limpa e a edicao continua
+ * a um clique de distancia.
+ */
+.gerenciar__campo {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid transparent;
+  background: transparent;
+  border-radius: var(--radius-sm);
+  padding: 9px 10px;
+  font-size: 14px;
+  color: var(--texto);
+  transition: var(--transition);
+}
+
+.gerenciar__campo:hover {
+  background: var(--superficie-alt);
+}
+
+.gerenciar__campo:focus {
+  background: var(--superficie);
+  border-color: var(--verde-borda-media) !important;
+  box-shadow: 0 0 0 3px var(--verde-fundo) !important;
+  outline: none;
+}
+
+.gerenciar__icone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--texto-tenue);
+  transition: var(--transition);
+}
+
+.gerenciar__icone:hover {
+  background: var(--vermelho-fundo);
+  border-color: var(--vermelho-borda);
+  color: var(--vermelho-texto);
+}
+
+.gerenciar__novo {
+  display: flex;
+  gap: 6px;
+  padding: 6px 8px 8px;
+}
+
+@media (pointer: coarse) {
+  .gerenciar__campo,
+  .gerenciar__icone,
+  .gerenciar__expandir {
+    min-height: 44px;
+  }
+  .gerenciar__icone {
+    width: 44px;
+  }
+}
+
+.gerenciar__rotulo {
+  display: block;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--texto-tenue);
+  padding: 6px 10px 2px;
 }
