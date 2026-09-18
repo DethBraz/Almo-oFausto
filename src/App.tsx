@@ -22,6 +22,7 @@ export default function App() {
     (n, t) => n + t.alunos.filter((a) => confirmadosHoje.has(a.id)).length,
     0,
   )
+  const percentual = totalAlunos ? (totalConfirmados / totalAlunos) * 100 : 0
 
   /** Turmas com os alunos já reduzidos pelos três filtros da barra. */
   const visiveis = useMemo(() => {
@@ -60,7 +61,7 @@ export default function App() {
     <>
       <div className="screen-only">
         <header
-          className="sticky top-0 z-50 glass border-b border-gray-200"
+          className="glass cabecalho"
           style={{
             borderBottom: '1px solid var(--gray-200)',
             position: 'sticky',
@@ -68,109 +69,90 @@ export default function App() {
             zIndex: 100,
           }}
         >
-          <div
-            className="max-w-app"
-            style={{
-              height: 64,
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: '1rem',
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <div className="max-w-app cabecalho__interno">
+            <div className="cabecalho__marca">
               <img
                 src="/logo-ceti.jpg"
                 alt="Brasão CETI Fausto Lustosa"
                 style={{
-                  width: 40,
-                  height: 40,
+                  width: 38,
+                  height: 38,
                   objectFit: 'contain',
                   borderRadius: 'var(--radius-sm)',
                   flexShrink: 0,
                 }}
               />
-              <div>
-                <div
-                  style={{
-                    fontSize: 15,
-                    fontWeight: 600,
-                    color: 'var(--gray-900)',
-                    lineHeight: 1.2,
-                  }}
-                >
-                  Reserva de Almoço
-                </div>
-                <div
-                  style={{ fontSize: 12, color: 'var(--gray-500)', fontWeight: 400 }}
-                >
-                  CETI Fausto Lustosa
-                </div>
+              <div style={{ minWidth: 0 }}>
+                <div className="cabecalho__titulo">Reserva de Almoço</div>
+                <div className="cabecalho__subtitulo">CETI Fausto Lustosa</div>
               </div>
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-              <input
-                type="date"
-                value={dia}
-                onChange={(e) => e.target.value && app.setDia(e.target.value)}
-                aria-label="Data da reserva"
-                title={dataPorExtenso(dia)}
-                style={{
-                  fontSize: 12,
-                  color: 'var(--gray-600)',
-                  background: 'var(--gray-100)',
-                  border: '1px solid var(--gray-200)',
-                  borderRadius: 20,
-                  padding: '5px 12px',
-                  outline: 'none',
-                }}
-              />
-              <button onClick={() => setGerenciando(true)} style={botaoCabecalho}>
-                <Settings size={15} aria-hidden="true" /> Gerenciar
+            <div className="cabecalho__acoes">
+              <button
+                className="botao"
+                onClick={() => setGerenciando(true)}
+                aria-label="Gerenciar turmas e alunos"
+                style={botaoCabecalho}
+              >
+                <Settings size={16} aria-hidden="true" />
+                <span className="rotulo">Gerenciar</span>
               </button>
-              <button onClick={exportarCsv} style={botaoCabecalho}>
-                <Download size={15} aria-hidden="true" /> CSV
+              <button
+                className="botao"
+                onClick={exportarCsv}
+                aria-label="Exportar planilha CSV"
+                style={botaoCabecalho}
+              >
+                <Download size={16} aria-hidden="true" />
+                <span className="rotulo">CSV</span>
               </button>
-              <button onClick={() => window.print()} style={botaoCabecalho}>
-                <Printer size={15} aria-hidden="true" /> Imprimir (PDF)
+              <button
+                className="botao"
+                onClick={() => window.print()}
+                aria-label="Imprimir lista em PDF"
+                style={botaoCabecalho}
+              >
+                <Printer size={16} aria-hidden="true" />
+                <span className="rotulo">Imprimir</span>
               </button>
             </div>
           </div>
         </header>
 
         <main>
-          <section
-            className="max-w-app"
-            aria-label="Resumo"
-            style={{
-              paddingTop: '1.5rem',
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
-              gap: 16,
-            }}
-          >
+          <section className="max-w-app resumo" aria-label="Resumo do dia">
             <Cartao rotulo="Total de alunos" valor={totalAlunos} />
             <Cartao rotulo="Confirmados" valor={totalConfirmados} destaque />
-            <Cartao
-              rotulo="Não confirmados"
-              valor={totalAlunos - totalConfirmados}
-              atraso="0.2s"
-            />
+            <Cartao rotulo="Não confirmados" valor={totalAlunos - totalConfirmados} />
           </section>
 
-          <div
-            className="max-w-app animate-fade-in"
-            style={{
-              padding: '1.5rem 1.5rem 1rem',
-              display: 'flex',
-              gap: 12,
-              flexWrap: 'wrap',
-              alignItems: 'center',
-              animationDelay: '0.3s',
-            }}
-          >
-            <div style={{ position: 'relative', flex: '1 1 0%', minWidth: 220 }}>
+          <div className="max-w-app" style={{ marginTop: 12 }}>
+            <div
+              className="progresso"
+              role="progressbar"
+              aria-valuemin={0}
+              aria-valuemax={totalAlunos}
+              aria-valuenow={totalConfirmados}
+              aria-label={`${totalConfirmados} de ${totalAlunos} alunos confirmados`}
+            >
+              <div
+                className="progresso__preenchimento"
+                style={{ width: `${percentual}%` }}
+              />
+            </div>
+          </div>
+
+          <div className="max-w-app filtros animate-fade-in">
+            <input
+              type="date"
+              className="filtros__data"
+              value={dia}
+              onChange={(e) => e.target.value && app.setDia(e.target.value)}
+              aria-label="Data da reserva"
+              title={dataPorExtenso(dia)}
+            />
+            <div className="filtros__busca">
               <div
                 style={{
                   position: 'absolute',
@@ -208,7 +190,7 @@ export default function App() {
               value={turmaFiltro}
               onChange={(e) => setTurmaFiltro(e.target.value)}
               aria-label="Filtrar por turma"
-              style={{ ...seletor, minWidth: 180 }}
+              style={seletor}
             >
               <option value="">Todas as turmas</option>
               {turmas.map((t) => (
@@ -222,7 +204,7 @@ export default function App() {
               value={status}
               onChange={(e) => setStatus(e.target.value as FiltroStatus)}
               aria-label="Filtrar por situação"
-              style={{ ...seletor, minWidth: 160 }}
+              style={seletor}
             >
               <option value="">Todos os alunos</option>
               <option value="confirmado">Confirmados</option>
@@ -273,26 +255,15 @@ function Cartao({
   rotulo,
   valor,
   destaque,
-  atraso,
 }: {
   rotulo: string
   valor: number
   destaque?: boolean
-  atraso?: string
 }) {
   return (
     <div
-      className="animate-fade-in"
-      style={{
-        background: 'var(--white)',
-        borderRadius: 'var(--radius)',
-        padding: '1.25rem 1.5rem',
-        border: `1px solid ${destaque ? 'var(--green-200)' : 'var(--gray-200)'}`,
-        boxShadow: 'var(--shadow)',
-        position: 'relative',
-        overflow: 'hidden',
-        animationDelay: destaque ? '0.1s' : atraso,
-      }}
+      className="resumo__cartao animate-fade-in"
+      style={destaque ? { borderColor: 'var(--green-200)' } : undefined}
     >
       {destaque && (
         <div
@@ -306,25 +277,10 @@ function Cartao({
           }}
         />
       )}
+      <div className="resumo__rotulo">{rotulo}</div>
       <div
-        style={{
-          fontSize: 12,
-          color: 'var(--gray-500)',
-          fontWeight: 600,
-          textTransform: 'uppercase',
-          letterSpacing: '0.05em',
-          marginBottom: 8,
-        }}
-      >
-        {rotulo}
-      </div>
-      <div
-        style={{
-          fontSize: 36,
-          fontWeight: 700,
-          color: destaque ? 'var(--green-600)' : 'var(--gray-900)',
-          lineHeight: 1,
-        }}
+        className="resumo__valor"
+        style={destaque ? { color: 'var(--green-600)' } : undefined}
       >
         {valor}
       </div>

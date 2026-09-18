@@ -31,7 +31,8 @@ export function AlunoCard({ aluno, confirmado, onAlternar }: Props) {
         display: 'flex',
         alignItems: 'center',
         gap: 12,
-        padding: '12px 14px',
+        padding: '10px 14px',
+        minHeight: 56,
         background: confirmado ? 'var(--green-50)' : 'var(--white)',
         border: `1px solid ${confirmado ? 'var(--green-300)' : 'var(--gray-200)'}`,
         borderRadius: 'var(--radius)',
@@ -54,16 +55,24 @@ export function AlunoCard({ aluno, confirmado, onAlternar }: Props) {
           transition: 'var(--transition)',
         }}
       />
+      {/*
+        O nome ocupa ate' duas linhas em vez de ser cortado com reticencias.
+        Numa lista de chamada, "ANA PAULA ALVES RODRIG…" e "ANA PAULA ALVES
+        RODRIGUES SOUSA" seriam indistinguiveis — e marcar o aluno errado e' o
+        erro que este app existe para evitar.
+      */}
       <div
         style={{
           fontSize: 14,
           fontWeight: 500,
           color: 'var(--gray-900)',
           flex: '1 1 0%',
-          whiteSpace: 'nowrap',
-          overflow: 'hidden',
-          textOverflow: 'ellipsis',
+          minWidth: 0,
           lineHeight: 1.3,
+          display: '-webkit-box',
+          WebkitLineClamp: 2,
+          WebkitBoxOrient: 'vertical',
+          overflow: 'hidden',
         }}
       >
         {aluno.nome}

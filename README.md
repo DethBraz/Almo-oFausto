@@ -41,6 +41,17 @@ npm run preview
 - Remover um aluno também o retira das reservas já gravadas, para não inflar a
   contagem de dias passados
 
+**Interface**
+
+- Layout adaptado a telefone, tablet e desktop, verificado de 320px a 1280px
+  sem rolagem horizontal
+- No telefone o cabeçalho rola junto com a página e a barra de filtros fica
+  presa no topo: é ela que se usa enquanto se percorre a lista
+- Alvos de toque com no mínimo 44px em telas sem mouse (`@media (pointer: coarse)`)
+- Barra de progresso com a proporção de confirmados do dia
+- Nomes longos ocupam duas linhas em vez de serem cortados — numa chamada,
+  dois nomes parecidos precisam ser distinguíveis
+
 **Saída**
 
 - "Imprimir (PDF)" gera folha com os confirmados agrupados por turma, com

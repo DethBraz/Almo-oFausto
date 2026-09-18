@@ -22,16 +22,7 @@ export function TurmaSection({
 
   return (
     <div className="animate-fade-in" style={{ marginBottom: '2.5rem' }}>
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          marginBottom: 16,
-          gap: 16,
-          flexWrap: 'wrap',
-        }}
-      >
+      <div className="turma__cabecalho">
         <div>
           <div style={{ fontSize: 16, fontWeight: 600, color: 'var(--gray-900)' }}>
             {turma.nome}
@@ -44,8 +35,9 @@ export function TurmaSection({
             {filtrando && ` · exibindo ${alunosVisiveis.length}`}
           </div>
         </div>
-        <div style={{ display: 'flex', gap: 8 }}>
+        <div className="turma__acoes">
           <button
+            className="botao"
             onClick={() => onDefinirTurma(turma.id, true)}
             style={{
               display: 'flex',
@@ -64,6 +56,7 @@ export function TurmaSection({
             <CircleCheck size={16} aria-hidden="true" /> Marcar todos
           </button>
           <button
+            className="botao"
             onClick={() => onDefinirTurma(turma.id, false)}
             style={{
               display: 'flex',
@@ -89,13 +82,7 @@ export function TurmaSection({
           Nenhum aluno desta turma corresponde aos filtros.
         </div>
       ) : (
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))',
-            gap: 12,
-          }}
-        >
+        <div className="alunos-grid">
           {alunosVisiveis.map((aluno) => (
             <AlunoCard
               key={aluno.id}
