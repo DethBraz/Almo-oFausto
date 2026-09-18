@@ -1,0 +1,140 @@
+/*
+ * Design system do app.
+ *
+ * O arquivo CSS original nao foi recuperado junto com a pagina salva, apenas
+ * os nomes das variaveis que o markup usava. Os valores abaixo foram
+ * escolhidos para reproduzir o visual do app (base cinza neutra + verde de
+ * confirmacao) e ficam centralizados aqui para ajuste facil.
+ */
+:root {
+  --white: #ffffff;
+  --gray-50: #f9fafb;
+  --gray-100: #f3f4f6;
+  --gray-200: #e5e7eb;
+  --gray-300: #d1d5db;
+  --gray-400: #9ca3af;
+  --gray-500: #6b7280;
+  --gray-600: #4b5563;
+  --gray-700: #374151;
+  --gray-900: #111827;
+
+  --green-50: #f0fdf4;
+  --green-200: #bbf7d0;
+  --green-300: #86efac;
+  --green-400: #4ade80;
+  --green-600: #16a34a;
+  --green-700: #15803d;
+
+  --red-50: #fef2f2;
+  --red-200: #fecaca;
+  --red-600: #dc2626;
+
+  --radius: 10px;
+  --radius-sm: 6px;
+  --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.04);
+  --shadow: 0 1px 3px rgba(16, 24, 40, 0.08), 0 1px 2px rgba(16, 24, 40, 0.04);
+  --transition: 0.15s ease;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--gray-50);
+  color: var(--gray-900);
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
+    Roboto, 'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+input,
+select {
+  font-family: inherit;
+}
+
+input:focus,
+select:focus {
+  border-color: var(--green-400) !important;
+  box-shadow: 0 0 0 3px var(--green-50) !important;
+}
+
+/* Faixa central com a largura maxima do conteudo. */
+.max-w-app {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.35s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in {
+    animation: none;
+  }
+  * {
+    transition: none !important;
+  }
+}
+
+/* O chip de data some em telas estreitas. */
+.sm\:inline-block {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .sm\:inline-block {
+    display: inline-block !important;
+  }
+}
+
+/* ---- Impressao ------------------------------------------------------- */
+/* Na tela, so a interface aparece; no papel, so a lista de presenca. */
+.print-view {
+  display: none;
+}
+
+@media print {
+  body {
+    background: var(--white);
+  }
+  .screen-only {
+    display: none !important;
+  }
+  .print-view {
+    display: block;
+  }
+  @page {
+    margin: 1.5cm;
+  }
+}
