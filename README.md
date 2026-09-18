@@ -71,15 +71,18 @@ navegador, o próximo passo é um backend — veja "Próximos passos".
 
 ## Senha de acesso
 
-Definida em `VITE_SENHA_ACESSO` (veja `.env.example`). Em branco, o app abre
-direto, sem pedir senha.
+Definida na constante `SENHA`, em `src/components/PortaSenha.tsx`. Para trocar,
+altere a linha e faça o push — o deploy sai automático.
 
-No Vercel: **Settings → Environment Variables**.
+Ela fica no código de propósito. Como a conferência acontece no navegador, seu
+valor vai dentro do pacote JavaScript publicado de qualquer forma e é legível
+por quem abrir o DevTools; mantê-la numa variável de ambiente não escondia nada
+e só acrescentava uma peça de configuração para desalinhar entre o painel do
+Vercel e o build.
 
-> A senha é verificada no navegador e, por isso, está presente no pacote
-> JavaScript publicado — qualquer pessoa que inspecione a página consegue lê-la.
-> Ela evita uso acidental da página, mas **não protege os dados**. Proteção real
-> depende de autenticação no servidor.
+> Consequência prática: ela **não protege os dados**, apenas evita que a página
+> seja usada por engano. Proteção real depende de autenticação no servidor —
+> veja "Próximos passos".
 
 ## Deploy
 

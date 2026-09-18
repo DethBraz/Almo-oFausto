@@ -4,42 +4,59 @@ import { ler, gravar } from '../lib/storage'
 const CHAVE = 'almoco:acesso'
 
 /**
- * Senha usada quando VITE_SENHA_ACESSO nao esta definida no build.
+ * Hash SHA-256 da senha de entrada.
  *
- * Isto nao e' um segredo guardado no codigo: como a conferencia acontece no
- * navegador, a senha vai dentro do pacote JavaScript de qualquer maneira e e'
- * legivel por quem abrir o DevTools. Mante-la aqui existe por outro motivo —
- * garantir que a porta nunca desapareca porque uma variavel de ambiente
- * faltou. A versao anterior, nesse caso, liberava o app inteiro em silencio.
+ * Guardamos o hash, nunca o texto: assim o valor não fica escrito no
+ * repositório nem aparece em uma busca pelo código.
  *
- * Para trocar a senha sem mexer no codigo, defina VITE_SENHA_ACESSO no
- * Vercel: ela tem precedencia sobre este valor.
+ * Para trocar a senha, gere o hash do novo valor e substitua a linha abaixo:
+ *
+ *   node -e "crypto.subtle.digest('SHA-256', new TextEncoder().encode('NOVA')).then(b => console.log(Buffer.from(b).toString('hex')))"
+ *
+ * Depois faça o push — o deploy sai automático.
  */
-const SENHA_PADRAO = '1949fausto'
+const SENHA_HASH = 'f61cd35a6d800fb0f116ae5f01c119ac40fb71ffab896ac74abe5a6294dad4da'
+
+async function confere(valor: string): Promise<boolean> {
+  const bytes = await crypto.subtle.digest(
+    'SHA-256',
+    new TextEncoder().encode(valor),
+  )
+  const hex = [...new Uint8Array(bytes)]
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('')
+  return hex === SENHA_HASH
+}
 
 /**
- * Tela de senha do app.
+ * Tela de entrada do app.
  *
- * ATENCAO: isto e' uma barreira de conveniencia, nao seguranca. A senha viaja
- * no pacote JavaScript e fica visivel para quem abrir o DevTools. Serve para
- * evitar que a pagina seja usada por engano, nao para proteger dado sensivel.
- * Protecao real exigiria autenticacao no servidor.
+ * ATENCAO: isto e' uma barreira de conveniencia, nao seguranca. A conferencia
+ * acontece no navegador, entao qualquer pessoa com o DevTools aberto consegue
+ * contornar a tela e ler os dados. O hash protege apenas contra o valor ficar
+ * escrito no repositorio — nao transforma isto em autenticacao. Protecao real
+ * exige um servidor validando o acesso antes de entregar os dados.
+ *
+ * A porta aparece sempre: nenhuma configuracao ausente pode faze-la sumir e
+ * deixar a lista de alunos exposta.
  */
 export function PortaSenha({ children }: { children: ReactNode }) {
-  const esperada = import.meta.env.VITE_SENHA_ACESSO?.trim() || SENHA_PADRAO
   const [liberado, setLiberado] = useState(() => ler<boolean>(CHAVE, false))
   const [valor, setValor] = useState('')
   const [erro, setErro] = useState(false)
+  const [conferindo, setConferindo] = useState(false)
 
   if (liberado) return <>{children}</>
 
-  function enviar(e: FormEvent) {
+  async function enviar(e: FormEvent) {
     e.preventDefault()
-    if (valor === esperada) {
+    setConferindo(true)
+    if (await confere(valor)) {
       gravar(CHAVE, true)
       setLiberado(true)
     } else {
       setErro(true)
+      setConferindo(false)
     }
   }
 
@@ -113,6 +130,7 @@ export function PortaSenha({ children }: { children: ReactNode }) {
         )}
         <button
           type="submit"
+          disabled={conferindo}
           style={{
             width: '100%',
             padding: '10px 14px',
@@ -122,6 +140,7 @@ export function PortaSenha({ children }: { children: ReactNode }) {
             color: 'var(--white)',
             fontSize: 14,
             fontWeight: 600,
+            opacity: conferindo ? 0.7 : 1,
           }}
         >
           Entrar
